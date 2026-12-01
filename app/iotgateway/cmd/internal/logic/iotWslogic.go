@@ -6,7 +6,7 @@ package logic
 import (
 	"context"
 
-	"rainiot/app/iotws/cmd/internal/svc"
+	"rainiot/app/iotgateway/cmd/internal/svc"
 	"rainiot/pkg/client/devicecli"
 
 	"github.com/zeromicro/go-zero/core/logx"

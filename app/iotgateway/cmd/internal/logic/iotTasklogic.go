@@ -7,7 +7,7 @@ import (
 	"context"
 	"errors"
 
-	"rainiot/app/iotws/cmd/internal/svc"
+	"rainiot/app/iotgateway/cmd/internal/svc"
 
 	"github.com/lxzan/gws"
 	"github.com/zeromicro/go-zero/core/logx"

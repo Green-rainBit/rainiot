@@ -6,9 +6,9 @@ package handler
 import (
 	"net/http"
 
-	"rainiot/app/iotws/cmd/internal/logic"
-	"rainiot/app/iotws/cmd/internal/svc"
-	"rainiot/app/iotws/cmd/internal/types"
+	"rainiot/app/iotgateway/cmd/internal/logic"
+	"rainiot/app/iotgateway/cmd/internal/svc"
+	"rainiot/app/iotgateway/cmd/internal/types"
 
 	"github.com/zeromicro/go-zero/rest/httpx"
 )

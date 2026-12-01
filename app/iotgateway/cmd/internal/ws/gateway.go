@@ -9,7 +9,7 @@ import (
 	"runtime/debug"
 	"time"
 
-	"rainiot/app/iotws/cmd/internal/config"
+	"rainiot/app/iotgateway/cmd/internal/config"
 	"rainiot/pkg/cache"
 
 	"github.com/lxzan/gws"

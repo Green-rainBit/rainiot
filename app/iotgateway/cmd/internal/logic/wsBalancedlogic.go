@@ -4,8 +4,8 @@ import (
 	"context"
 	"encoding/json"
 
-	"rainiot/app/iotws/cmd/internal/svc"
-	"rainiot/app/iotws/cmd/internal/types"
+	"rainiot/app/iotgateway/cmd/internal/svc"
+	"rainiot/app/iotgateway/cmd/internal/types"
 	"rainiot/pkg/cache/ctypes"
 
 	"github.com/hibiken/asynq"

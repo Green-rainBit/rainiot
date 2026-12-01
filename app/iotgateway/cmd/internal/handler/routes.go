@@ -6,7 +6,7 @@ package handler
 import (
 	"net/http"
 
-	"rainiot/app/iotws/cmd/internal/svc"
+	"rainiot/app/iotgateway/cmd/internal/svc"
 
 	"github.com/zeromicro/go-zero/rest"
 )

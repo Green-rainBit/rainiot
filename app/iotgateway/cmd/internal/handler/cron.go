@@ -4,9 +4,9 @@ import (
 	"context"
 	"strings"
 
-	"rainiot/app/iotws/cmd/internal/logic"
-	logiccron "rainiot/app/iotws/cmd/internal/logic/cron"
-	"rainiot/app/iotws/cmd/internal/svc"
+	"rainiot/app/iotgateway/cmd/internal/logic"
+	logiccron "rainiot/app/iotgateway/cmd/internal/logic/cron"
+	"rainiot/app/iotgateway/cmd/internal/svc"
 	"rainiot/pkg/cache/consts"
 	"rainiot/pkg/util"
 
