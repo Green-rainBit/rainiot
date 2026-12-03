@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"rainiot/app/iotgateway/cmd/internal/config"
-	"rainiot/app/iotgateway/cmd/internal/ws"
+	"rainiot/app/iotws/cmd/internal/config"
+	"rainiot/app/iotws/cmd/internal/ws"
 	"rainiot/pkg/alarm"
 	"rainiot/pkg/cache"
 	"rainiot/pkg/cache/consts"

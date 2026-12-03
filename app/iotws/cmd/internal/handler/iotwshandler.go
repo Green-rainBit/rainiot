@@ -8,7 +8,7 @@ import (
 	"runtime/debug"
 	"time"
 
-	"rainiot/app/iotgateway/cmd/internal/svc"
+	"rainiot/app/iotws/cmd/internal/svc"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )

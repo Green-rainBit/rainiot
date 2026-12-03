@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"rainiot/app/iotgateway/cmd/internal/svc"
-	"rainiot/app/iotgateway/cmd/internal/types"
+	"rainiot/app/iotws/cmd/internal/svc"
+	"rainiot/app/iotws/cmd/internal/types"
 
 	"github.com/lxzan/gws"
 	"github.com/zeromicro/go-zero/core/logx"
