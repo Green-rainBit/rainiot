@@ -5,6 +5,7 @@ package logic
 
 import (
 	"context"
+	"encoding/json"
 	"log"
 	"strings"
 
@@ -40,6 +41,16 @@ func (l *IotmqttLogic) Iotmqtt(cli mqtt.Client, msg mqtt.Message) (resp *types.R
 
 	//	node := parts[2]          // {node}
 	topicClientID := parts[4] // {clientid}
-	l.svcCtx.DeviceCli.Push(l.ctx, topicClientID, msg.Payload())
+	msge := struct {
+		topic string
+		sn    string
+		cmd   string
+	}{
+		sn:    topicClientID,
+		topic: msg.Topic(),
+		cmd:   "login",
+	}
+	message, err := json.Marshal(msge)
+	l.svcCtx.DeviceCli.Push(l.ctx, topicClientID, message)
 	return
 }
