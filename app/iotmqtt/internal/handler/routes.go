@@ -20,5 +20,15 @@ func RegisterMqttHandlers(mqttClient mqtt.Client, serverCtx *svc.ServiceContext)
 	if token.Error() != nil {
 		log.Fatalf("订阅 $SYS 主题失败: %v", token.Error())
 	}
+
+	token = mqttClient.Subscribe(
+		"$SYS/brokers/{node}/clients/{clientid}/disconnected",
+		1,
+		IoLoginHandler(serverCtx),
+	)
+	token.Wait()
+	if token.Error() != nil {
+		log.Fatalf("订阅 $SYS 主题失败: %v", token.Error())
+	}
 	// fmt.Printf("已订阅: %s\n", topicFilter)
 }

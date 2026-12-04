@@ -20,6 +20,10 @@ type CacheCliDevice interface {
 	PublishMsgByInstanceId(ctx context.Context, instanceId string, message interface{}) error
 }
 
+type CacheCliMqtt interface {
+	DelLoginBySn(ctx context.Context, sn string) error
+}
+
 type CacheCliWs interface {
 	SetInstanceIdByconnId(ctx context.Context, connId, instanceId string) error
 	SetWsBalancedLastTime(ctx context.Context) error

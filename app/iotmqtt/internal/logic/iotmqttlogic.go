@@ -31,10 +31,9 @@ func NewIotmqttLogic(ctx context.Context, svcCtx *svc.ServiceContext) *IotmqttLo
 }
 
 func (l *IotmqttLogic) Iotmqtt(cli mqtt.Client, msg mqtt.Message) (resp *types.Response, err error) {
-
 	parts := strings.Split(msg.Topic(), "/")
 	if len(parts) != 6 {
-		log.Printf("无法解析的主题: %s", msg.Topic())
+		log.Printf("Unresolved topic: %s", msg.Topic())
 		return
 	}
 
@@ -50,9 +49,12 @@ func (l *IotmqttLogic) Iotmqtt(cli mqtt.Client, msg mqtt.Message) (resp *types.R
 		cmd:   "login",
 	}
 	message, err := json.Marshal(msge)
+	if err != nil {
+		return nil, err
+	}
 	_, _, err = l.svcCtx.DeviceCli.PushSetServiceName(l.ctx, node, topicClientID, message)
 	if err != nil {
-		log.Printf("无法推送消息: %v", err)
+		log.Printf("Unable to push message: %v", err)
 		return
 	}
 	return &types.Response{

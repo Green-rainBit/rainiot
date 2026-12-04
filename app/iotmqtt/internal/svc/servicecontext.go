@@ -5,10 +5,12 @@ package svc
 
 import (
 	"rainiot/app/iotmqtt/internal/config"
+	"rainiot/pkg/cache"
 	"rainiot/pkg/client/devicecli"
 )
 
 type ServiceContext struct {
+	Cache     cache.CacheCliMqtt
 	Config    config.Config
 	DeviceCli devicecli.DeviceCli
 }
