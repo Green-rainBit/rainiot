@@ -23,6 +23,7 @@ type DeviceCli interface {
 	// Push 推送消息。shouldRespond 表示是否需要将响应写回 WebSocket 客户端。
 	// NATS（即发即弃）返回 false；HTTP/gRPC（请求-响应）返回 true。
 	Push(ctx context.Context, connId string, message []byte) (resp []byte, shouldRespond bool, err error)
+	PushSetServiceName(ctx context.Context, serviceName, connId string, message []byte) (resp []byte, shouldRespond bool, err error)
 	Information() string
 }
 
@@ -235,6 +236,40 @@ func (d *deviceCli) Push(ctx context.Context, connId string, message []byte) ([]
 	var lastErr error
 	for _, cli := range chain {
 		resp, shouldRespond, err := cli.Push(ctx, connId, message)
+		if err == nil {
+			return resp, shouldRespond, nil
+		}
+		lastErr = err
+
+		if !errorx.ShouldFallback(err) {
+			return nil, true, err
+		}
+
+		logx.WithContext(ctx).Error("connId: ", connId, "[deviceCli] client ", cli.Information(), " push failed, fallback next: ", err.Error())
+	}
+	if lastErr != nil && d.alarmSender != nil {
+		msg := "connId: " + connId + " [deviceCli] all clients push failed: " +
+			lastErr.Error() + d.Information()
+		util.Go(func() {
+			_ = d.alarmSender.Send(context.WithoutCancel(ctx), msg)
+		})
+	}
+
+	return nil, false, lastErr
+}
+
+func (d *deviceCli) PushSetServiceName(ctx context.Context, serviceName, connId string, message []byte) ([]byte, bool, error) {
+	d.mu.RLock()
+	chain := d.chain
+	d.mu.RUnlock()
+
+	if len(chain) == 0 {
+		return nil, false, ErrNoClientAvailable
+	}
+
+	var lastErr error
+	for _, cli := range chain {
+		resp, shouldRespond, err := cli.PushSetServiceName(ctx, serviceName, connId, message)
 		if err == nil {
 			return resp, shouldRespond, nil
 		}

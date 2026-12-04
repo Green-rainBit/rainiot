@@ -49,10 +49,7 @@ func NewDeviceCli(serviceName string, cfg *openconfig.MQConfig) (*deviceNatsCli,
 	return d, nil
 }
 
-// Push 将消息发布到 NATS 主题（即发即弃模式）。
-// connId 通过 NATS 头部传递，message 作为消息体。
-// shouldRespond 始终返回 false：NATS 是异步投递，无需同步等待响应。
-func (d *deviceNatsCli) Push(ctx context.Context, connId string, mesage []byte) ([]byte, bool, error) {
+func (d *deviceNatsCli) PushSetServiceName(ctx context.Context, serviceName, connId string, mesage []byte) ([]byte, bool, error) {
 	if d.conn == nil {
 		return nil, false, ErrNatsNotConnected
 	}
@@ -60,7 +57,7 @@ func (d *deviceNatsCli) Push(ctx context.Context, connId string, mesage []byte) 
 		return nil, false, ErrNatsConnIdNotNull
 	}
 	msg := message.NewMessage(watermill.NewUUID(), mesage)
-	msg.Metadata.Set("ServiceName", d.serviceName)
+	msg.Metadata.Set("ServiceName", serviceName)
 	msg.Metadata.Set("ConnId", connId)
 
 	var err error
@@ -83,6 +80,13 @@ func (d *deviceNatsCli) Push(ctx context.Context, connId string, mesage []byte) 
 		}
 	}
 	return nil, false, err
+}
+
+// Push 将消息发布到 NATS 主题（即发即弃模式）。
+// connId 通过 NATS 头部传递，message 作为消息体。
+// shouldRespond 始终返回 false：NATS 是异步投递，无需同步等待响应。
+func (d *deviceNatsCli) Push(ctx context.Context, connId string, mesage []byte) ([]byte, bool, error) {
+	return d.PushSetServiceName(ctx, d.serviceName, connId, mesage)
 }
 
 func (d *deviceNatsCli) Information() string {

@@ -35,13 +35,13 @@ func NewDeviceCli(currentServiceName string, zrpcConf zrpc.RpcClientConf) *devic
 	}
 }
 
-func (d *deviceGrpcCli) Push(ctx context.Context, connId string, message []byte) ([]byte, bool, error) {
+func (d *deviceGrpcCli) PushSetServiceName(ctx context.Context, serviceName, connId string, message []byte) ([]byte, bool, error) {
 	req := &pb.DeviceConnectReq{}
 	if err := protojson.Unmarshal(message, req); err != nil {
 		return nil, true, err
 	}
 	req.ConnId = connId
-	req.ServiceName = d.currentServiceName
+	req.ServiceName = serviceName
 
 	resp, err := d.client.DeviceConnect(ctx, req)
 	if err == nil {
@@ -69,6 +69,10 @@ func (d *deviceGrpcCli) Push(ctx context.Context, connId string, message []byte)
 		}
 	}
 	return nil, true, err
+}
+
+func (d *deviceGrpcCli) Push(ctx context.Context, connId string, message []byte) ([]byte, bool, error) {
+	return d.PushSetServiceName(ctx, d.currentServiceName, connId, message)
 }
 
 func (d *deviceGrpcCli) Information() string {

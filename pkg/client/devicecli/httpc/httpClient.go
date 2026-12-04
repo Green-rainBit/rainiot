@@ -67,8 +67,20 @@ func NewDeviceCli(currentServiceName string, fn func(serviceName string) []strin
 	}
 }
 
-func (d *deviceHttpCli) Push(ctx context.Context, connId string, message []byte) ([]byte, bool, error) {
+func (d *deviceHttpCli) PushSetServiceName(ctx context.Context, serviceName, connId string, message []byte) ([]byte, bool, error) {
+	resp, err := d.do(ctx, http.MethodPost, "/device/connect", connId, bytes.NewBuffer(message), map[string]string{"Content-Type": "application/json", "ServiceName": serviceName})
+	if err != nil {
+		return nil, true, err
+	}
+	if resp == nil {
+		return nil, true, nil
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	return body, true, err
+}
 
+func (d *deviceHttpCli) Push(ctx context.Context, connId string, message []byte) ([]byte, bool, error) {
 	resp, err := d.do(ctx, http.MethodPost, "/device/connect", connId, bytes.NewBuffer(message), d.headers)
 	if err != nil {
 		return nil, true, err
