@@ -6,9 +6,10 @@ package logic
 import (
 	"context"
 
-	"rainiot/iotmqtt/internal/svc"
-	"rainiot/iotmqtt/internal/types"
+	"rainiot/app/iotmqtt/internal/svc"
+	"rainiot/app/iotmqtt/internal/types"
 
+	mqtt "github.com/eclipse/paho.mqtt.golang"
 	"github.com/zeromicro/go-zero/core/logx"
 )
 
@@ -26,8 +27,7 @@ func NewIotmqttLogic(ctx context.Context, svcCtx *svc.ServiceContext) *IotmqttLo
 	}
 }
 
-func (l *IotmqttLogic) Iotmqtt(req *types.Request) (resp *types.Response, err error) {
-	// todo: add your logic here and delete this line
+func (l *IotmqttLogic) Iotmqtt(cli mqtt.Client, msg mqtt.Message) (resp *types.Response, err error) {
 
 	return
 }

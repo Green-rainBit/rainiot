@@ -11,9 +11,9 @@ import (
 	"os/signal"
 	"syscall"
 
-	"rainiot/iotmqtt/internal/config"
-	"rainiot/iotmqtt/internal/handler"
-	"rainiot/iotmqtt/internal/svc"
+	"rainiot/app/iotmqtt/internal/config"
+	"rainiot/app/iotmqtt/internal/handler"
+	"rainiot/app/iotmqtt/internal/svc"
 
 	mqtt "github.com/eclipse/paho.mqtt.golang"
 	"github.com/zeromicro/go-zero/core/conf"

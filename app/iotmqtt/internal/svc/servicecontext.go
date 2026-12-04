@@ -4,7 +4,7 @@
 package svc
 
 import (
-	"rainiot/iotmqtt/internal/config"
+	"rainiot/app/iotmqtt/internal/config"
 )
 
 type ServiceContext struct {

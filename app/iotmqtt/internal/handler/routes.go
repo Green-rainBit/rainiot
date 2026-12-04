@@ -5,7 +5,7 @@ package handler
 
 import (
 	"log"
-	"rainiot/iotmqtt/internal/svc"
+	"rainiot/app/iotmqtt/internal/svc"
 
 	mqtt "github.com/eclipse/paho.mqtt.golang"
 )
