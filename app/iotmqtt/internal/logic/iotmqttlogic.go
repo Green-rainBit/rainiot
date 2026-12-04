@@ -5,6 +5,8 @@ package logic
 
 import (
 	"context"
+	"log"
+	"strings"
 
 	"rainiot/app/iotmqtt/internal/svc"
 	"rainiot/app/iotmqtt/internal/types"
@@ -29,5 +31,15 @@ func NewIotmqttLogic(ctx context.Context, svcCtx *svc.ServiceContext) *IotmqttLo
 
 func (l *IotmqttLogic) Iotmqtt(cli mqtt.Client, msg mqtt.Message) (resp *types.Response, err error) {
 
+	parts := strings.Split(msg.Topic(), "/")
+
+	if len(parts) != 6 {
+		log.Printf("无法解析的主题: %s", msg.Topic())
+		return
+	}
+
+	//	node := parts[2]          // {node}
+	topicClientID := parts[4] // {clientid}
+	l.svcCtx.DeviceCli.Push(l.ctx, topicClientID, msg.Payload())
 	return
 }

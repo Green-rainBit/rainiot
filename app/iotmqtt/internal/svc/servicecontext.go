@@ -5,10 +5,12 @@ package svc
 
 import (
 	"rainiot/app/iotmqtt/internal/config"
+	"rainiot/pkg/client/devicecli"
 )
 
 type ServiceContext struct {
-	Config config.Config
+	Config    config.Config
+	DeviceCli devicecli.DeviceCli
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
