@@ -14,7 +14,7 @@ func RegisterMqttHandlers(mqttClient mqtt.Client, serverCtx *svc.ServiceContext)
 	token := mqttClient.Subscribe(
 		"$SYS/brokers/{node}/clients/{clientid}/connected",
 		1,
-		IoLoginHandler(serverCtx),
+		IotConnectedHandler(serverCtx),
 	)
 	token.Wait()
 	if token.Error() != nil {
@@ -24,7 +24,17 @@ func RegisterMqttHandlers(mqttClient mqtt.Client, serverCtx *svc.ServiceContext)
 	token = mqttClient.Subscribe(
 		"$SYS/brokers/{node}/clients/{clientid}/disconnected",
 		1,
-		IoLoginHandler(serverCtx),
+		IotConnectedHandler(serverCtx),
+	)
+	token.Wait()
+	if token.Error() != nil {
+		log.Fatalf("订阅 $SYS 主题失败: %v", token.Error())
+	}
+
+	token = mqttClient.Subscribe(
+		"/{clientid}/cmd/{topic}",
+		1,
+		IotConnectedHandler(serverCtx),
 	)
 	token.Wait()
 	if token.Error() != nil {

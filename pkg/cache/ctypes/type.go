@@ -16,6 +16,11 @@ func (l *Login) UnmarshalBinary(data []byte) error {
 	return json.Unmarshal(data, l)
 }
 
+type ConnectionStatus struct {
+	SignalValue string `redis:"signalValue"`
+	InstanceId  string `redis:"instanceId"`
+}
+
 type WsBalancedPublish struct {
 	Meanws int64
 

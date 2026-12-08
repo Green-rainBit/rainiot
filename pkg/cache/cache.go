@@ -12,6 +12,7 @@ import (
 type CacheCliDevice interface {
 	SetLoginBySn(ctx context.Context, sn string, cacheLogin ctypes.Login) error
 	GetLoginBySn(ctx context.Context, sn string) (ctypes.Login, bool, error)
+	SetConnectionStatusBySn(ctx context.Context, sn string, connectionStatus ctypes.ConnectionStatus) error
 	GetAddrByInstanceId(ctx context.Context, instanceId string) (string, bool, error)
 	Exists(ctx context.Context, key ...string) (int64, error)
 	PublishByMessgId(ctx context.Context, event, messgId string, message interface{}) error

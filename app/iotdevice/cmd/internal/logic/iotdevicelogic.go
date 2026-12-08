@@ -36,6 +36,8 @@ func NewIotdeviceLogic(ctx context.Context, cmd string, svcCtx *svc.ServiceConte
 	switch cmd {
 	case cmde.Login:
 		logic = newIotLoginLogic(ctx, svcCtx)
+	case cmde.Sync:
+		logic = newIotSyncLogic(ctx, svcCtx)
 	default:
 		logic = newIotErrorLogic(ctx, svcCtx)
 	}

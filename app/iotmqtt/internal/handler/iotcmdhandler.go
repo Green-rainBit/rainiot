@@ -11,9 +11,9 @@ import (
 	mqtt "github.com/eclipse/paho.mqtt.golang"
 )
 
-func IoLoginHandler(svcCtx *svc.ServiceContext) mqtt.MessageHandler {
+func IotCmdHandler(svcCtx *svc.ServiceContext) mqtt.MessageHandler {
 	return func(cli mqtt.Client, msg mqtt.Message) {
-		l := logic.NewIotmqttLogic(context.Background(), svcCtx)
+		l := logic.NewIotCmdLogic(context.Background(), svcCtx)
 		l.Iotmqtt(cli, msg)
 	}
 }

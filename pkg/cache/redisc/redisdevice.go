@@ -48,6 +48,20 @@ func (r *redisDevice) GetLoginBySn(ctx context.Context, sn string) (ctypes.Login
 	return login, true, nil
 }
 
+func (r *redisDevice) SetConnectionStatusBySn(ctx context.Context, sn string, connectionStatus ctypes.ConnectionStatus) error {
+	err := r.redis.HSet(ctx, consts.GetCacheKey(sn), connectionStatus).Err()
+	if err != nil {
+		logx.WithContext(ctx).Error(fmt.Sprintf("set connection status by sn error: %v", err))
+		return err
+	}
+	// err = r.redis.Expire(ctx, consts.GetCacheConn(sn), consts.ConnTime).Err()
+	// if err != nil {
+	// 	logx.WithContext(ctx).Error(fmt.Sprintf("set login by sn expire error: %v", err))
+	// 	return err
+	// }
+	return nil
+}
+
 func (r *redisDevice) GetAddrByInstanceId(ctx context.Context, instanceId string) (string, bool, error) {
 	addr, err := r.redis.Get(ctx, consts.GetCacheWsServerName(instanceId)).Result()
 	if errors.Is(err, goredis.Nil) {

@@ -34,6 +34,8 @@ func (l *DeviceConnectLogic) DeviceConnect(in *pb.DeviceConnectReq) IotdeviceLog
 	switch in.GetCmd() {
 	case cmd.Login:
 		return newIotLoginLogic(l.ctx, l.svcCtx)
+	case cmd.Sync:
+		return newIotSyncLogic(l.ctx, l.svcCtx)
 	default:
 		return newIotErrorLogic(l.ctx, l.svcCtx)
 	}
