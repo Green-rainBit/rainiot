@@ -11,27 +11,27 @@ import (
 	"os/signal"
 	"syscall"
 
-	"rainiot/app/iotmqtt/internal/config"
-	"rainiot/app/iotmqtt/internal/handler"
-	"rainiot/app/iotmqtt/internal/svc"
+	"rainiot/app/iotmqtt/cmd/internal/config"
+	"rainiot/app/iotmqtt/cmd/internal/handler"
+	"rainiot/app/iotmqtt/cmd/internal/svc"
 
 	mqtt "github.com/eclipse/paho.mqtt.golang"
 	"github.com/zeromicro/go-zero/core/conf"
 )
 
-var configFile = flag.String("f", "etc/iotmqtt-api.yaml", "the config file")
+var configFile = flag.String("f", "etc/iotmqtt-api.json", "the config file")
 
 func main() {
 	flag.Parse()
 
 	var c config.Config
-	conf.MustLoad(*configFile, &c)
+	conf.Load(*configFile, &c)
 
 	opts := mqtt.NewClientOptions().
-		AddBroker("broker").
+		AddBroker("ssl://v74f1653.ala.cn-hangzhou.emqxsl.cn:8883").
 		SetClientID("go-gateway-sys-monitor").
-		SetUsername("username").
-		SetPassword("password")
+		SetUsername("major").
+		SetPassword("major")
 
 	client := mqtt.NewClient(opts)
 	if token := client.Connect(); token.Wait() && token.Error() != nil {

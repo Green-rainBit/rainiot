@@ -5,8 +5,8 @@ package handler
 
 import (
 	"context"
-	"rainiot/app/iotmqtt/internal/logic"
-	"rainiot/app/iotmqtt/internal/svc"
+	"rainiot/app/iotmqtt/cmd/internal/logic"
+	"rainiot/app/iotmqtt/cmd/internal/svc"
 
 	mqtt "github.com/eclipse/paho.mqtt.golang"
 )

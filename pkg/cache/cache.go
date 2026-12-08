@@ -51,6 +51,10 @@ func NewCacheCliWs(client *goredis.ClusterClient) CacheCliWs {
 	return redisc.NewCacheCliWsClient(client)
 }
 
+func NewCacheCliMqtt(client *goredis.ClusterClient) CacheCliMqtt {
+	return redisc.NewCacheMqttClient(client)
+}
+
 func NewCacheCliCron(client *goredis.ClusterClient) CacheCliCron {
 	return redisc.NewCacheCronClient(client)
 }

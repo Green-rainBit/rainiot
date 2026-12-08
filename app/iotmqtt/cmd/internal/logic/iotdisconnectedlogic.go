@@ -8,8 +8,8 @@ import (
 	"log"
 	"strings"
 
-	"rainiot/app/iotmqtt/internal/svc"
-	"rainiot/app/iotmqtt/internal/types"
+	"rainiot/app/iotmqtt/cmd/internal/svc"
+	"rainiot/app/iotmqtt/cmd/internal/types"
 
 	mqtt "github.com/eclipse/paho.mqtt.golang"
 	"github.com/zeromicro/go-zero/core/logx"
