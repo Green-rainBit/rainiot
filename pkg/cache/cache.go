@@ -12,6 +12,8 @@ import (
 type CacheCliDevice interface {
 	SetLoginBySn(ctx context.Context, sn string, cacheLogin ctypes.Login) error
 	GetLoginBySn(ctx context.Context, sn string) (ctypes.Login, bool, error)
+	ExtendLoginTimeBySn(ctx context.Context, sn string) error
+	DelLoginBySn(ctx context.Context, sn string) error
 	SetConnectionStatusBySn(ctx context.Context, sn string, connectionStatus ctypes.ConnectionStatus) error
 	GetAddrByInstanceId(ctx context.Context, instanceId string) (string, bool, error)
 	Exists(ctx context.Context, key ...string) (int64, error)
@@ -23,6 +25,7 @@ type CacheCliDevice interface {
 
 type CacheCliMqtt interface {
 	DelLoginBySn(ctx context.Context, sn string) error
+	GetLoginBySn(ctx context.Context, sn string) (ctypes.Login, bool, error)
 }
 
 type CacheCliWs interface {

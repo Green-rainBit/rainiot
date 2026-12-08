@@ -48,6 +48,15 @@ func (r *redisDevice) GetLoginBySn(ctx context.Context, sn string) (ctypes.Login
 	return login, true, nil
 }
 
+func (r *redisDevice) ExtendLoginTimeBySn(ctx context.Context, sn string) error {
+	err := r.redis.Expire(ctx, consts.GetCacheConn(sn), 0).Err()
+	if err != nil {
+		logx.WithContext(ctx).Error(fmt.Sprintf("set login by sn expire error: %v", err))
+		return err
+	}
+	return nil
+}
+
 func (r *redisDevice) SetConnectionStatusBySn(ctx context.Context, sn string, connectionStatus ctypes.ConnectionStatus) error {
 	err := r.redis.HSet(ctx, consts.GetCacheKey(sn), connectionStatus).Err()
 	if err != nil {
@@ -59,6 +68,15 @@ func (r *redisDevice) SetConnectionStatusBySn(ctx context.Context, sn string, co
 	// 	logx.WithContext(ctx).Error(fmt.Sprintf("set login by sn expire error: %v", err))
 	// 	return err
 	// }
+	return nil
+}
+
+func (r *redisDevice) DelLoginBySn(ctx context.Context, sn string) error {
+	err := r.redis.Del(ctx, consts.GetCacheConn(sn)).Err()
+	if err != nil {
+		logx.WithContext(ctx).Error(fmt.Sprintf("del login by sn error: %v", err))
+		return err
+	}
 	return nil
 }
 

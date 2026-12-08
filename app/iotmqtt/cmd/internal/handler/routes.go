@@ -12,7 +12,21 @@ import (
 
 func RegisterMqttHandlers(mqttClient mqtt.Client, serverCtx *svc.ServiceContext) {
 	token := mqttClient.Subscribe(
-		"$SYS/brokers/{node}/clients/{clientid}/connected",
+		"$SYS/brokers/+/clients/+/connected",
+		1,
+		IotConnectedHandler(serverCtx),
+	)
+	token.Wait()
+	if token.Error() != nil {
+		log.Fatalf("订阅 $SYS 主题失败: %v", token.Error())
+	}
+	const filter = "$SYS/brokers/+/clients/+/connected"
+	if rc, ok := token.(*mqtt.SubscribeToken).Result()[filter]; !ok || rc == 0x80 {
+		log.Fatalf("订阅被 broker 拒绝(SUBACK 0x80)，请检查 EMQX ACL: %s", filter)
+	}
+
+	token = mqttClient.Subscribe(
+		"$SYS/brokers/+/clients/+/disconnected",
 		1,
 		IotConnectedHandler(serverCtx),
 	)
@@ -22,19 +36,9 @@ func RegisterMqttHandlers(mqttClient mqtt.Client, serverCtx *svc.ServiceContext)
 	}
 
 	token = mqttClient.Subscribe(
-		"$SYS/brokers/{node}/clients/{clientid}/disconnected",
+		"/+/cmd/+",
 		1,
-		IotConnectedHandler(serverCtx),
-	)
-	token.Wait()
-	if token.Error() != nil {
-		log.Fatalf("订阅 $SYS 主题失败: %v", token.Error())
-	}
-
-	token = mqttClient.Subscribe(
-		"/{clientid}/cmd/{topic}",
-		1,
-		IotConnectedHandler(serverCtx),
+		IotCmdHandler(serverCtx),
 	)
 	token.Wait()
 	if token.Error() != nil {

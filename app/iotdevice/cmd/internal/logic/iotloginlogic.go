@@ -43,11 +43,14 @@ func (l *iotLoginLogic) Iotdevice(req types.IotdeviceReq) (resp *types.Response,
 	if err != nil {
 		return nil, err
 	}
-	err = l.loginVerification(loginCache, ciphertext)
-	if err != nil {
-		l.Logger.Errorf("login verification error: %v", err)
-		return nil, err
+	if onlined && req.GetServiceName() != "mqtt" {
+		err = l.loginVerification(loginCache, ciphertext)
+		if err != nil {
+			l.Logger.Errorf("login verification error: %v", err)
+			return nil, err
+		}
 	}
+
 	device, ok, err := l.svcCtx.DeviceModel.GetOneBySn(l.ctx, req.GetSn())
 	if err != nil {
 		l.Logger.Errorf("device model get one by sn error: %v", err)
@@ -84,6 +87,12 @@ func (l *iotLoginLogic) Iotdevice(req types.IotdeviceReq) (resp *types.Response,
 		InstanceId: req.GetServiceName(),
 		IsEncrypt:  ciphertext != nil,
 	})
+	if req.GetServiceName() == "mqtt" {
+		err = l.svcCtx.Cache.ExtendLoginTimeBySn(l.ctx, req.GetSn())
+		if err != nil {
+			return nil, err
+		}
+	}
 	if err != nil {
 		return nil, err
 	}

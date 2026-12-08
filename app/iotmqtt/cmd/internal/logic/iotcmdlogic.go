@@ -5,6 +5,7 @@ package logic
 
 import (
 	"context"
+	"encoding/json"
 	"log"
 	"strings"
 
@@ -35,9 +36,29 @@ func (l *IotcmdLogic) Iotmqtt(cli mqtt.Client, msg mqtt.Message) (*types.Respons
 		log.Printf("Unresolved topic: %s", msg.Topic())
 		return nil, nil
 	}
-
 	topicClientID := parts[0] // {clientid}
-	_, _, err := l.svcCtx.DeviceCli.PushSetServiceName(l.ctx, "", topicClientID, msg.Payload())
+	_, ok, err := l.svcCtx.Cache.GetLoginBySn(l.ctx, topicClientID)
+	if err != nil {
+		log.Printf("Unable to get login: %v", err)
+		return nil, err
+	}
+	if !ok {
+		msge := struct {
+			topic string
+			sn    string
+			cmd   string
+		}{
+			sn:    topicClientID,
+			topic: msg.Topic(),
+			cmd:   "login",
+		}
+		message, err := json.Marshal(msge)
+		if err != nil {
+			return nil, err
+		}
+		_, _, err = l.svcCtx.DeviceCli.PushSetServiceName(l.ctx, "mqtt", topicClientID, message)
+	}
+	_, _, err = l.svcCtx.DeviceCli.PushSetServiceName(l.ctx, "mqtt", topicClientID, msg.Payload())
 	if err != nil {
 		log.Printf("Unable to push message: %v", err)
 		return nil, err
