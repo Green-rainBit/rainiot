@@ -4,10 +4,10 @@
 package handler
 
 import (
-	"log"
 	"rainiot/app/iotmqtt/cmd/internal/svc"
 
 	mqtt "github.com/eclipse/paho.mqtt.golang"
+	logx "github.com/zeromicro/go-zero/core/logx"
 )
 
 func RegisterMqttHandlers(mqttClient mqtt.Client, serverCtx *svc.ServiceContext) {
@@ -18,11 +18,11 @@ func RegisterMqttHandlers(mqttClient mqtt.Client, serverCtx *svc.ServiceContext)
 	)
 	token.Wait()
 	if token.Error() != nil {
-		log.Fatalf("订阅 $SYS 主题失败: %v", token.Error())
+		logx.Errorf("订阅 $SYS 主题失败: %v", token.Error())
 	}
 	const filter = "$SYS/brokers/+/clients/+/connected"
 	if rc, ok := token.(*mqtt.SubscribeToken).Result()[filter]; !ok || rc == 0x80 {
-		log.Fatalf("订阅被 broker 拒绝(SUBACK 0x80)，请检查 EMQX ACL: %s", filter)
+		logx.Errorf("订阅被 broker 拒绝(SUBACK 0x80)，请检查 EMQX ACL: %s", filter)
 	}
 
 	token = mqttClient.Subscribe(
@@ -32,7 +32,7 @@ func RegisterMqttHandlers(mqttClient mqtt.Client, serverCtx *svc.ServiceContext)
 	)
 	token.Wait()
 	if token.Error() != nil {
-		log.Fatalf("订阅 $SYS 主题失败: %v", token.Error())
+		logx.Errorf("订阅 $SYS 主题失败: %v", token.Error())
 	}
 
 	token = mqttClient.Subscribe(
@@ -42,7 +42,7 @@ func RegisterMqttHandlers(mqttClient mqtt.Client, serverCtx *svc.ServiceContext)
 	)
 	token.Wait()
 	if token.Error() != nil {
-		log.Fatalf("订阅 $SYS 主题失败: %v", token.Error())
+		logx.Errorf("订阅 $SYS 主题失败: %v", token.Error())
 	}
 	// fmt.Printf("已订阅: %s\n", topicFilter)
 }

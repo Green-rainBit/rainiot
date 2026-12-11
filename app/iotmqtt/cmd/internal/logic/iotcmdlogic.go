@@ -32,7 +32,7 @@ func NewIotCmdLogic(ctx context.Context, svcCtx *svc.ServiceContext) *IotcmdLogi
 
 func (l *IotcmdLogic) Iotmqtt(cli mqtt.Client, msg mqtt.Message) (*types.Response, error) {
 	parts := strings.Split(msg.Topic(), "/")
-	if len(parts) != 6 {
+	if len(parts) < 3 {
 		log.Printf("Unresolved topic: %s", msg.Topic())
 		return nil, nil
 	}

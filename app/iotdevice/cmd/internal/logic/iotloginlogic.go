@@ -87,14 +87,14 @@ func (l *iotLoginLogic) Iotdevice(req types.IotdeviceReq) (resp *types.Response,
 		InstanceId: req.GetServiceName(),
 		IsEncrypt:  ciphertext != nil,
 	})
+	if err != nil {
+		return nil, err
+	}
 	if req.GetServiceName() == "mqtt" {
 		err = l.svcCtx.Cache.ExtendLoginTimeBySn(l.ctx, req.GetSn())
 		if err != nil {
 			return nil, err
 		}
-	}
-	if err != nil {
-		return nil, err
 	}
 	return &types.Response{
 		Cmd:    req.GetCmd() + "Ack",
